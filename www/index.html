@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' capacitor://localhost http://localhost; img-src 'self' data: blob: capacitor://localhost http://localhost; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://nominatim.openstreetmap.org https://api.open-meteo.com; base-uri 'none'; form-action 'none';" />
+  <title>GpsCamShot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" aria-label="GpsCamShot Camera">
+    <video id="cameraVideo" autoplay playsinline muted></video>
+    <div id="stampOverlay" class="stamp-overlay style-split" aria-live="polite"></div>
+
+    <header class="top-bar">
+      <div class="status-pill" id="gpsStatus">Acquiring GPS...</div>
+      <div class="top-actions">
+        <button type="button" id="editBtn" class="icon-btn" title="Edit Location" aria-label="Edit Location">Edit</button>
+        <button type="button" id="switchCamBtn" class="icon-btn" title="Switch Camera" aria-label="Switch Camera">Cam</button>
+      </div>
+    </header>
+
+    <footer class="bottom-bar">
+      <div class="style-strip" role="tablist" aria-label="Stamp Styles">
+        <button type="button" class="style-chip active" data-style="split">Split</button>
+        <button type="button" class="style-chip" data-style="map">Map Card</button>
+        <button type="button" class="style-chip" data-style="radar">Radar Pro</button>
+        <button type="button" class="style-chip" data-style="minimal">Minimal</button>
+      </div>
+
+      <div class="capture-row">
+        <span id="toastMsg" class="toast hidden">Saved to Gallery</span>
+        <button type="button" id="shutterBtn" class="shutter" aria-label="Capture Photo"></button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <form id="editForm" class="modal-card">
+      <h2 id="editTitle">Location Details</h2>
+      <label><span>Area / Street</span><input type="text" id="inputArea" maxlength="100" autocomplete="off" /></label>
+      <label><span>City</span><input type="text" id="inputCity" maxlength="60" autocomplete="off" /></label>
+      <label><span>State</span><input type="text" id="inputState" maxlength="60" autocomplete="off" /></label>
+      <label><span>Pincode</span><input type="text" id="inputPin" maxlength="12" autocomplete="off" /></label>
+      <div class="modal-actions">
+        <button type="button" id="cancelEditBtn" class="ghost-btn">Cancel</button>
+        <button type="submit" class="primary-btn">Apply</button>
+      </div>
+    </form>
+  </div>
+
+  <canvas id="renderCanvas" class="hidden"></canvas>
+  <script src="app.js" defer></script>
+</body>
+</html>
