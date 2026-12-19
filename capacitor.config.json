@@ -1,0 +1,11 @@
+{
+  "appId": "com.gpscamshot.camera",
+  "appName": "GpsCamShot",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
